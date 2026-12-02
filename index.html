@@ -1,0 +1,456 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escudo Digital - Protegete de estafas</title>
+  <meta name="description" content="Herramienta gratuita para detectar señales de estafas en mensajes, enlaces y capturas de pantalla.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO: logo y menú -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <a href="#inicio" class="logo">
+         <img class="logo-el" src="img/logo-el.png" alt="">
+  <span>Escudo Digital</span>
+</a>
+      <nav aria-label="Menú principal">
+                <ul class="menu">
+          <li>
+            <a href="#herramientas">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="6.5" height="6.5" rx="1.5"></rect>
+                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"></rect>
+                <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"></rect>
+                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"></rect>
+              </svg>
+              Herramientas
+            </a>
+          </li>
+          <li>
+            <a href="#ayuda">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="3.5"></circle>
+              </svg>
+              Ya hice clic
+            </a>
+          </li>
+          <li>
+            <a href="#aprender">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"></path>
+                <path d="M12 6.5V19.5"></path>
+              </svg>
+              Aprender
+            </a>
+          </li>
+          <li>
+            <a href="#aviso">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7.5v5.5"></path>
+                <path d="M12 16.5h.01"></path>
+              </svg>
+              Importante
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PORTADA: lo primero que ve la persona -->
+    <section id="inicio" class="portada">
+      <div class="contenedor">
+        <h1>¿Recibiste algo sospechoso?<br>Revisalo antes de responder.</h1>
+        <p class="portada-texto">
+          Escudo Digital te ayuda a detectar señales de estafa en mensajes,
+          enlaces y capturas de pantalla. Es gratis y no guarda tus datos.
+        </p>
+        <a href="#herramientas" class="boton">Empezar a revisar</a>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTAS: las tres funciones principales -->
+    <section id="herramientas" class="seccion">
+      <div class="contenedor">
+        <h2>¿Qué querés revisar?</h2>
+        <div class="tarjetas">
+
+          <article class="tarjeta">
+            <div class="tarjeta-icono">💬</div>
+            <h3>Un mensaje</h3>
+            <p>Pegá el texto que te llegó por WhatsApp, SMS o correo.</p>
+           <a href="#analizar-mensaje" class="boton">Revisar un mensaje</a>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-icono">🔗</div>
+            <h3>Un enlace</h3>
+            <p>Pegá el link que te mandaron, sin hacer clic en él.</p>
+            <a href="#analizar-enlace" class="boton">Revisar un enlace</a>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-icono">📷</div>
+            <h3>Una captura de pantalla</h3>
+            <p>Subí una imagen y leemos el texto para buscar señales de alerta.</p>
+            <a href="#analizar-captura" class="boton">Revisar una captura</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <!-- ANALIZADOR DE MENSAJES -->
+    <section id="analizar-mensaje" class="seccion seccion-clara">
+      <div class="contenedor contenedor-angosto">
+        <h2>Revisar un mensaje</h2>
+        <p>
+          Pegá acá el texto completo del mensaje que recibiste. Se revisa en tu
+          propio dispositivo: no se envía ni se guarda en ningún lado.
+        </p>
+
+        <label for="texto-mensaje" class="etiqueta">Texto del mensaje</label>
+        <textarea id="texto-mensaje" rows="8"
+                  placeholder="Pegá acá el mensaje que recibiste..."></textarea>
+
+        <div class="acciones">
+          <button type="button" id="boton-revisar" class="boton">Revisar mensaje</button>
+          <button type="button" id="boton-ejemplo" class="boton boton-secundario">Probar con un ejemplo</button>
+          <button type="button" id="boton-borrar" class="boton boton-secundario">Borrar</button>
+        </div>
+
+        <div id="resultado-mensaje" class="resultado" tabindex="-1" hidden></div>
+      </div>
+    </section>
+        <!-- ANALIZADOR DE ENLACES -->
+    <section id="analizar-enlace" class="seccion seccion-clara">
+      <div class="contenedor contenedor-angosto">
+        <h2>Revisar un enlace</h2>
+        <p>
+          Pegá acá el enlace que te mandaron. Se revisa en tu propio dispositivo:
+          no se abre, no se envía y no se guarda en ningún lado.
+        </p>
+        <p>
+          <strong>¿Cómo copiarlo sin abrirlo?</strong> En el celular, mantené el dedo
+          apretado sobre el enlace y elegí «Copiar». En la computadora, clic derecho
+          sobre el enlace y «Copiar dirección de enlace».
+        </p>
+
+        <label for="texto-enlace" class="etiqueta">Enlace</label>
+        <input type="text" id="texto-enlace" autocomplete="off" spellcheck="false"
+               inputmode="url" placeholder="Pegá acá el enlace...">
+
+        <div class="acciones">
+          <button type="button" id="boton-revisar-enlace" class="boton">Revisar enlace</button>
+          <button type="button" id="boton-ejemplo-enlace" class="boton boton-secundario">Probar con un ejemplo</button>
+          <button type="button" id="boton-borrar-enlace" class="boton boton-secundario">Borrar</button>
+        </div>
+
+        <div id="resultado-enlace" class="resultado" tabindex="-1" hidden></div>
+      </div>
+    </section>
+        <!-- ANALIZADOR DE CAPTURAS -->
+    <section id="analizar-captura" class="seccion seccion-clara">
+      <div class="contenedor contenedor-angosto">
+        <h2>Revisar una captura de pantalla</h2>
+        <p>
+          Elegí la captura y leemos el texto que aparece en ella. <strong>La imagen
+          no se envía a ningún servidor</strong>: se lee en tu propio dispositivo.
+          Eso sí, la primera vez se descarga la herramienta de lectura desde internet,
+          así que hace falta conexión y puede tardar un poco.
+        </p>
+        <p>
+          Ojo: solo analizamos el <strong>texto</strong>. No podemos ver quién lo envió
+          ni si el número es real, y la lectura puede tener errores.
+        </p>
+
+        <label for="archivo-captura" class="etiqueta">Elegí la imagen</label>
+        <input type="file" id="archivo-captura" accept="image/*">
+
+        <img id="vista-captura" class="vista-captura" alt="Vista previa de la captura elegida" hidden>
+
+        <div class="acciones">
+          <button type="button" id="boton-leer-captura" class="boton" disabled>Leer el texto de la imagen</button>
+          <button type="button" id="boton-borrar-captura" class="boton boton-secundario">Borrar</button>
+        </div>
+
+        <p id="estado-captura" class="estado-captura" role="status" aria-live="polite" hidden></p>
+
+        <div id="bloque-texto-captura" hidden>
+          <label for="texto-captura" class="etiqueta">Texto leído (podés corregirlo)</label>
+          <textarea id="texto-captura" rows="8"></textarea>
+          <div class="acciones">
+            <button type="button" id="boton-revisar-captura" class="boton">Revisar este texto</button>
+          </div>
+          <p class="destino-nota">El resultado aparece en la sección «Revisar un mensaje», más arriba.</p>
+        </div>
+      </div>
+    </section>
+        <!-- GUÍA: YA HICE CLIC / YA DI MIS DATOS -->
+    <section id="ayuda" class="seccion">
+      <div class="contenedor contenedor-angosto">
+        <h2>¿Ya hiciste clic o diste tus datos?</h2>
+
+        <div class="aviso">
+          <p>
+            <strong>Respirá. No es tu culpa.</strong> A muchas personas les pasa, incluso
+            a las que saben mucho de tecnología. Actuar rápido ayuda, y hay cosas
+            concretas que podés hacer ahora. Elegí qué te pasó:
+          </p>
+        </div>
+
+        <div class="situaciones">
+
+          <details class="situacion">
+            <summary>Hice clic en un enlace, pero no puse ningún dato</summary>
+            <div class="situacion-cuerpo">
+              <ol>
+                <li>Cerrá la página y no vuelvas a abrirla.</li>
+                <li>No escribas ningún dato en ella, aunque te lo pida.</li>
+                <li>Si se descargó algún archivo o te pidió instalar algo, <strong>no lo abras</strong> y borralo. Si ya lo abriste, seguí los pasos de «Instalé una aplicación».</li>
+                <li>Abrir una página no siempre causa daño, pero no podemos asegurar que no haya pasado nada. Estate atento en los próximos días a movimientos raros en tus cuentas.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>Puse mi contraseña o clave</summary>
+            <div class="situacion-cuerpo">
+              <ol>
+                <li>Cambiá esa contraseña <strong>ya</strong>, entrando al sitio o a la app oficial. Escribí vos la dirección en el navegador; no uses ningún enlace del mensaje.</li>
+                <li>Si usás la misma contraseña en otros sitios, cambiala también en esos. Empezá por tu <strong>correo electrónico</strong>, porque con él se pueden recuperar casi todas tus otras cuentas.</li>
+                <li>Activá la verificación en dos pasos en las cuentas que lo permitan.</li>
+                <li>Buscá en la configuración de la cuenta la opción de «cerrar sesión en todos los dispositivos» o «dispositivos conectados», y sacá los que no reconozcas.</li>
+                <li>Revisá los movimientos de tus cuentas bancarias por si hay algo que no hiciste.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>Di los datos de mi tarjeta o de mi cuenta bancaria</summary>
+            <div class="situacion-cuerpo">
+              <ol>
+                <li><strong>Llamá a tu banco ya</strong>, con el teléfono que figura en el dorso de tu tarjeta o en su app o sitio oficial (no con uno que venga en un mensaje).</li>
+                <li>Pedí que bloqueen la tarjeta y te indiquen cómo seguir. Contales exactamente qué datos diste.</li>
+                <li>Cambiá la clave de tu home banking y de la app del banco.</li>
+                <li>Revisá todos los movimientos recientes. Si hay consumos que no reconocés, pedí que los desconozcan formalmente.</li>
+                <li>Guardá capturas del mensaje y del enlace. Pueden servir para el reclamo.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>Pasé un código que me llegó por mensaje</summary>
+            <div class="situacion-cuerpo">
+              <ol>
+                <li>Ese código puede dar acceso a una cuenta tuya (WhatsApp, banco, correo, etc.). Pensá a qué cuenta correspondía.</li>
+                <li>Entrá a esa cuenta desde la app oficial y cambiá la contraseña. Cerrá las sesiones en otros dispositivos.</li>
+                <li>Si es <strong>WhatsApp</strong> y te sacaron la cuenta: volvé a registrar tu número en la app para recuperarla y activá la verificación en dos pasos. Avisale a tus contactos, por otro medio, que no atiendan pedidos de dinero hechos desde tu número.</li>
+                <li>Si el código era de tu banco, llamá al banco ya, por el teléfono oficial.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>Hice una transferencia o un pago</summary>
+            <div class="situacion-cuerpo">
+              <ol>
+                <li><strong>Avisá a tu banco o billetera ya</strong>, por su teléfono o app oficial. Cuanto antes, mejor. No hay garantía de recuperar el dinero, pero cada hora cuenta.</li>
+                <li>Guardá el comprobante, el alias o CBU de destino, las capturas de la conversación y cualquier dato de la persona.</li>
+                <li>Hacé la denuncia en la policía o en la fiscalía de tu zona. Consultá si tienen una unidad que atienda delitos informáticos.</li>
+                <li><strong>No mandes más dinero</strong>, aunque te prometan devolverte lo anterior o cobrar «por gestionar» la devolución. Es otra estafa muy común.</li>
+                <li>Contale a una persona de confianza. Se puede salir de esto mejor acompañado.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>Instalé una aplicación o dejé que alguien controle mi equipo</summary>
+            <div class="situacion-cuerpo">
+              <ol>
+                <li>Desconectá el equipo de internet: activá el modo avión o apagá el Wi-Fi.</li>
+                <li>Desinstalá la aplicación (por ejemplo AnyDesk, TeamViewer u otra que te hayan pedido).</li>
+                <li>Desde <strong>otro dispositivo</strong> que no esté afectado, llamá a tu banco por su teléfono oficial y cambiá tus claves.</li>
+                <li>No uses el home banking en el equipo afectado hasta que alguien de confianza o un técnico lo revise.</li>
+                <li>Si tenés dudas de que quedó limpio, la opción más segura es restablecerlo de fábrica con ayuda de alguien de confianza. Antes, guardá tus fotos y archivos importantes.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>Mandé fotos de mi DNI u otros datos personales</summary>
+            <div class="situacion-cuerpo">
+              <ol>
+                <li>Estos datos no se pueden «cambiar» como una contraseña, así que lo importante es estar atento.</li>
+                <li>Desconfiá de llamadas o mensajes que mencionen tus datos para parecer legítimos.</li>
+                <li>Revisá si aparecen cuentas, créditos o servicios a tu nombre que no pediste, y avisá al banco o a la empresa si los encontrás.</li>
+                <li>Si te preocupa un posible uso indebido, considerá hacer una denuncia para dejar constancia.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>Me están amenazando o presionando</summary>
+            <div class="situacion-cuerpo">
+              <ol>
+                <li><strong>No pagues ni envíes nada.</strong> Las amenazas buscan que actúes con miedo.</li>
+                <li>No borres los mensajes: guardá capturas.</li>
+                <li>Hablá con una persona de confianza y hacé la denuncia en la policía o en la fiscalía de tu zona.</li>
+                <li>Si sentís que corrés peligro, pedí ayuda de inmediato a los servicios de emergencia de tu zona.</li>
+              </ol>
+            </div>
+          </details>
+
+        </div>
+
+        <p class="destino-nota">
+          Esta guía reúne pasos generales y no reemplaza el asesoramiento de tu banco ni de
+          un profesional. Para contactar a un banco o a una empresa, usá siempre los
+          teléfonos y sitios oficiales que ya conocés.
+        </p>
+      </div>
+    </section>
+    <!-- EDUCACIÓN: sección para aprender -->
+    <section id="aprender" class="seccion seccion-clara">
+      <div class="contenedor contenedor-angosto">
+        <h2>Aprendé a protegerte</h2>
+        <p>
+          Las estafas cambian de disfraz, pero casi todas se apoyan en las mismas ideas.
+          Si las conocés, es más fácil frenar a tiempo.
+        </p>
+
+        <div class="situaciones">
+
+          <details class="situacion">
+            <summary>1. Frená antes de actuar</summary>
+            <div class="situacion-cuerpo">
+              <p>
+                Casi todas las estafas te apuran: «en 24 horas», «ahora mismo», «último aviso».
+                La urgencia está pensada para que no consultes con nadie. Una empresa seria
+                te da tiempo. Si un mensaje te pone nervioso, esperá unos minutos y hablalo
+                con alguien antes de responder.
+              </p>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>2. Nadie serio te pide claves o códigos por mensaje</summary>
+            <div class="situacion-cuerpo">
+              <p>
+                Ni tu banco, ni una billetera virtual, ni un organismo público te van a pedir
+                tu contraseña, tu clave o el código que te llega por SMS o WhatsApp. Si alguien
+                te lo pide, es un intento de entrar a tu cuenta.
+              </p>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>3. Verificá por otro camino</summary>
+            <div class="situacion-cuerpo">
+              <p>
+                Si un mensaje dice ser de tu banco, de un organismo o de una empresa, no uses
+                los enlaces ni los teléfonos del mensaje. Abrí la aplicación oficial, escribí
+                vos la dirección en el navegador o llamá al número que figura en tu tarjeta o
+                en el sitio oficial.
+              </p>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>4. Cuidado con «mamá, cambié de número»</summary>
+            <div class="situacion-cuerpo">
+              <p>
+                Alguien escribe desde un número desconocido haciéndose pasar por un hijo, nieto
+                o familiar, y pide ayuda urgente o una transferencia. Antes de hacer nada,
+                llamá a esa persona a su número de siempre, o preguntale a otro familiar.
+                Podés hacerle una pregunta que solo la persona real sepa responder.
+              </p>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>5. Desconfiá de premios, herencias y ganancias fáciles</summary>
+            <div class="situacion-cuerpo">
+              <p>
+                Si no participaste de un sorteo, no pudiste ganarlo. Si te prometen ganancias
+                aseguradas o trabajo fácil muy bien pago, es una señal de alerta. Y si para
+                «cobrar» te piden pagar algo antes, es una estafa muy conocida.
+              </p>
+            </div>
+          </details>
+
+          <details class="situacion">
+            <summary>6. Nunca instales programas porque alguien te lo pide</summary>
+            <div class="situacion-cuerpo">
+              <p>
+                Programas de «soporte» o «acceso remoto» permiten que otra persona controle tu
+                celular o computadora y vacíe tus cuentas. Si alguien que te llamó o te escribió
+                te pide instalar algo, cortá la comunicación.
+              </p>
+            </div>
+          </details>
+
+        </div>
+
+        <h3 class="titulo-practica">Practicá: ¿estafa o mensaje real?</h3>
+        <p>
+          Te mostramos ocho mensajes de práctica. Los escribimos nosotros, son inventados,
+          y <strong>algunos son reales y otros son estafas</strong>. Elegí qué te parece y
+          mirá la explicación. No se guarda nada y no pasa nada si te equivocás: se aprende
+          practicando.
+        </p>
+
+        <div id="simulacro" class="simulacro">
+          <button type="button" id="boton-empezar-simulacro" class="boton">Empezar la práctica</button>
+        </div>
+    </section>
+
+    <!-- AVISO HONESTO -->
+    <section id="aviso" class="seccion">
+      <div class="contenedor">
+        <div class="aviso">
+          <h2>Importante</h2>
+          <p>
+            Esta herramienta busca <strong>señales de alerta</strong>, pero no puede
+            asegurar que algo sea seguro. Ante la duda, no hagas clic, no des datos
+            y comunicate con la persona o la entidad por sus canales oficiales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-grid">
+
+      <div class="firma-logo">
+        <img src="img/logo-monograma.png"
+             alt="Monograma EL, iniciales de Emanuel Larrauri">
+      </div>
+
+      <div class="pie-texto">
+        <p><strong>Escudo Digital</strong> · Proyecto gratuito de prevención de estafas</p>
+        <p>Creado por Emanuel Larrauri</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/analizador-mensajes.js"></script>
+  <script src="js/analizador-enlaces.js"></script>
+  <script src="js/simulacro.js"></script>
+    <script src="js/copiar-resumen.js"></script>
+</body>
+</html>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/analizador-mensajes.js"></script>
+  <script src="js/analizador-enlaces.js"></script>
+  <script src="js/analizador-capturas.js"></script>
